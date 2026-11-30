@@ -7,6 +7,7 @@ import { subtemas } from '../../data/subtemas'
 import { continentes } from '../../data/continentes'
 import { formatarData } from '../../lib/datas'
 import { NoticiaCard } from '../../components/noticias/NoticiaCard'
+import { AnaliseYoast } from '../../components/painel/AnaliseYoast'
 import { cadastrarNoticia, listarNoticias, salvarNoticia, type CamposEditaveis, type NoticiaPainel, type NovaNoticia, type StatusNoticia } from '../../services/noticias'
 
 const abas: Array<{ status: StatusNoticia; label: string }> = [
@@ -123,6 +124,7 @@ function NovaNoticiaFormulario({ onCancelar, onCadastrada }: { onCancelar: () =>
       <div className="admin-preview" aria-label="Prévia no site">
         <span className="admin-preview-label">Como fica no site</span>
         <NoticiaCard previa item={{ slug: 'nova', title: campos.titulo || 'Título da notícia', date: new Date().toISOString().slice(0, 10), category: categoriaLabel, categorySlug: campos.categoria, source: campos.fonte || 'Fonte', link: campos.link || 'https://exemplo.com', summary: campos.resumo || 'O resumo aparece aqui.', content: campos.por_que_importa || 'O "por que importa" aparece aqui.' }} />
+        <AnaliseYoast tipo="noticia" dados={{ titulo: campos.titulo, resumo: campos.resumo, por_que_importa: campos.por_que_importa }} />
       </div>
     </div>
     {erro && <p className="form-error" role="alert">{erro}</p>}
@@ -193,6 +195,7 @@ function CartaoNoticia({ noticia, onMudar }: { noticia: NoticiaPainel; onMudar: 
       <div className="admin-preview" aria-label="Prévia no site">
         <span className="admin-preview-label">Como fica no site</span>
         <NoticiaCard previa item={{ slug: noticia.id, title: campos.titulo, date: (noticia.publicado_em ?? new Date().toISOString()).slice(0, 10), category: categoriaLabel, categorySlug: campos.categoria, source: noticia.fonte, link: campos.link, summary: campos.resumo, content: campos.por_que_importa }} />
+        <AnaliseYoast tipo="noticia" dados={{ titulo: campos.titulo, resumo: campos.resumo, por_que_importa: campos.por_que_importa }} />
       </div>
     </div>
 

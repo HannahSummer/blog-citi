@@ -5,7 +5,8 @@
 1. Entre em `/blog/admin/artigos` com a conta de editora e clique em **Novo artigo**.
 2. Preencha os campos. Os contadores avisam os limites (título até 65 caracteres; descrição para o Google entre 140 e 160) e o endereço final aparece logo abaixo do título.
 3. Escreva o texto em Markdown: `##` para seções, `**negrito**`, `[texto do link](https://...)`. Use **Prévia** para ver como fica.
-4. Clique em **Publicar artigo**. Ele vai ao ar em cerca de 2 minutos. Se preferir revisar antes, marque **Salvar como rascunho**: o arquivo vai para o GitHub com `draft: true` e não aparece no site.
+4. Confira a **Análise Yoast SEO** logo abaixo do texto: as notas de SEO e Legibilidade se atualizam enquanto você escreve, com o que melhorar em cada item. Mire em verde nas duas antes de publicar.
+5. Clique em **Publicar artigo**. Ele vai ao ar em cerca de 2 minutos. Se preferir revisar antes, marque **Salvar como rascunho**: o arquivo vai para o GitHub com `draft: true` e não aparece no site.
 
 O painel usa as mesmas regras do build, então um artigo aceito pelo painel não quebra o deploy. Para isso funcionar, a API precisa do token do GitHub ([12 — Backend e deploy](12-BACKEND-E-DEPLOY.md#artigos-pelo-painel)).
 
@@ -21,7 +22,7 @@ O painel usa as mesmas regras do build, então um artigo aceito pelo painel não
 
 ## Conferir o SEO com o Yoast
 
-O blog usa a mesma análise do plugin [Yoast SEO](https://yoast.com/) para WordPress (pacote oficial `yoastseo`), adaptada para os artigos em Markdown. Ela dá duas notas de 0 a 100, com as cores do plugin: **SEO** (frase-chave, título, meta description, links) e **Legibilidade** (tamanho das frases e parágrafos, subtítulos, palavras de ligação).
+Todo artigo novo passa pela análise do Yoast antes de ir ao ar: no painel ela aparece sozinha; pelo terminal, rode `npm run seo -- <slug>`. O blog usa a mesma análise do plugin [Yoast SEO](https://yoast.com/) para WordPress (pacote oficial `yoastseo`), adaptada para os artigos em Markdown. O painel e o terminal usam o mesmo código (`src/lib/yoast.ts`), então dão a mesma nota. Ela dá duas notas de 0 a 100, com as cores do plugin: **SEO** (frase-chave, título, meta description, links) e **Legibilidade** (tamanho das frases e parágrafos, subtítulos, palavras de ligação).
 
 ```bash
 npm run seo                     # resumo de todos os artigos publicados
@@ -34,7 +35,7 @@ npm run seo -- <slug>           # detalhes de um artigo, com o que fazer em cada
 - "Links para outros sites" pede uma fonte externa. Use quando o artigo citar dado, pesquisa ou ferramenta; não invente link só para a nota.
 - Mudar o nome do arquivo (slug) muda o endereço. Faça só **antes** de publicar.
 
-O `npm run seo` não roda no painel nem trava o build: é uma conferência para fazer antes de publicar.
+A análise não trava a publicação nem o build: é uma conferência obrigatória da rotina, não uma regra automática. Artigos criados pelo painel ainda não têm capa, então o item "Imagens" fica vermelho até alguém rodar `npm run capas`.
 
 ## Campos
 

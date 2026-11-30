@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { AlertTriangle, Check, ExternalLink, Eye, PenLine, Plus, X } from 'lucide-react'
 import { PainelInterno } from '../../components/painel/PainelInterno'
+import { AnaliseYoast } from '../../components/painel/AnaliseYoast'
 import { etapasFunil, limitesArtigo, slugDoTitulo, tiposCta, validarArtigo, type ArtigoCampos, type ErrosArtigo } from '../../config/artigos'
 import { categories } from '../../data/categorias'
 import { subtemas } from '../../data/subtemas'
@@ -138,6 +139,8 @@ function FormularioArtigo({ onCancelar, onPublicado }: { onCancelar: () => void;
       <small className={faixa && (palavras < faixa[0] || palavras > faixa[1]) ? 'admin-contador fora' : 'admin-contador'}>{palavras} palavras{faixa ? ` (recomendado: ${faixa[0]} a ${faixa[1]})` : ''}</small>
       {erroDe('corpo')}
     </div>
+
+    <AnaliseYoast tipo="artigo" dados={{ titulo: campos.titulo, metaDescription: campos.metaDescription, palavrasChave: campos.palavrasChave, corpo: campos.corpo, slug }} />
 
     <label className="toggle-row admin-rascunho"><input type="checkbox" checked={campos.rascunho} onChange={(event) => update('rascunho', event.target.checked)} /> Salvar como rascunho (não aparece no site; dá para publicar depois pelo GitHub)</label>
 

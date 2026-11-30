@@ -19,14 +19,20 @@ Se o radar falhar numa segunda, a aba **Actions** mostra o erro e é possível r
 
 ## Como uma mudança chega ao site
 
-1. Crie uma branch a partir da `main` (por exemplo, `artigo/nome-do-artigo`).
-2. Faça a mudança e rode as validações:
+Hoje há duas branches de produção: `deploy-coolify` (publicada pelo Coolify: site e API) e `deploy-vercel` (publicada pela Vercel: só o site). A `deploy-vercel` é igual à `deploy-coolify` mais os arquivos da Vercel (`vercel.json`, `.vercelignore`).
+
+1. Faça a mudança e rode as validações:
    ```bash
    npm run check
    ```
    Isso confere tipos, testes e build do site e da API. Antes de um deploy, rode também `npm run test:e2e` com o ambiente no ar. Detalhes em [14 — Testes](14-TESTES.md).
-3. Abra um Pull Request para a `main` e peça revisão.
-4. Ao juntar na `main`, o Coolify publica sozinho (site e API).
+2. Faça o commit na `deploy-coolify` e envie.
+3. Leve o mesmo commit para a `deploy-vercel` com `git cherry-pick <commit>` e envie. Não faça merge entre as duas: isso apagaria os arquivos da Vercel.
+4. A Vercel publica sozinha. No Coolify, clique em **Deploy** se o Auto Deploy estiver desligado.
+
+Artigos publicados pelo painel vão para a `deploy-coolify` (variável `GITHUB_BRANCH` da API); para aparecerem na Vercel, leve o commit para a `deploy-vercel`.
+
+Quando as branches forem juntadas na `main` por Pull Request, este fluxo volta a ser: branch a partir da `main` → Pull Request → revisão → merge → deploy automático. Atualize este guia e o README nesse dia.
 
 Conteúdo editorial (artigos e notícias) só vai ao ar depois de revisão humana.
 
@@ -38,6 +44,7 @@ Mantenha esta lista atualizada com o nome de quem é responsável hoje. Todos os
 |---|---|---|
 | GitHub: repositório `blog-citi` (admin) | Código, Pull Requests, Secrets do radar | _preencher_ |
 | Coolify (servidor do CITi) | Deploy do site, da API e do banco; terminal para cadastrar editoras | _preencher_ |
+| Vercel (projeto `blog-citi`) | Deploy do site em `blog-citi.vercel.app`; variável `VITE_API_URL` | _preencher_ |
 | Anthropic Console (conta do CITi) | Chave do Claude usada pelo radar e controle de custo | _preencher_ |
 | DNS do domínio `citi.org.br` | Domínios do blog e da API | _preencher_ |
 | Token do GitHub da API (`GITHUB_TOKEN`) | Publicar artigos pelo painel. **Vence:** _preencher a data_; gere outro antes | _preencher_ |

@@ -174,6 +174,24 @@ body { overflow-x: hidden; }
 .admin-field [aria-invalid] { border-color: #ff8d8d; }
 .admin-contador { justify-self: end; color: var(--muted); font-size: 11px; font-weight: 400; }
 .admin-contador.fora { color: #ff8d8d; }
+/* Análise Yoast SEO no painel (artigos e notícias) */
+.yoast { display: grid; gap: 12px; margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 13px; }
+.yoast-topo { display: grid; gap: 4px; }
+.yoast-topo .admin-muted { font-size: 12px; }
+.yoast-notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.yoast-bloco { display: grid; gap: 8px; align-content: start; }
+.yoast-nota { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.yoast-nota strong { font-size: 18px; }
+.yoast-itens { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--muted); line-height: 1.45; }
+.yoast-itens li { display: flex; align-items: baseline; gap: 8px; }
+.yoast-itens li strong { color: var(--ink); font-weight: 500; }
+.yoast-verdes summary { color: var(--muted); cursor: pointer; }
+.yoast-verdes .yoast-itens { margin-top: 6px; }
+.yoast-vazio { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.yoast-ponto { display: inline-block; width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; }
+.yoast-bom { background: #7ad03a; }
+.yoast-ponto.yoast-ok { background: #ee7c1b; }
+.yoast-ruim { background: #dc3232; }
 .admin-alerta { display: flex; align-items: center; gap: 6px; color: #ffc46b; font-size: 12px; font-weight: 400; }
 .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .admin-tabs button { padding: 9px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--muted); background: transparent; font: inherit; font-size: 13px; cursor: pointer; }

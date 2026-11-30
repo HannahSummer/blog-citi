@@ -64,6 +64,7 @@ Toda segunda às 8h a automação coleta as notícias da semana, escolhe até 6 
 | 2. Ler cada card | À esquerda, os campos editáveis; à direita, **como fica no site**, atualizando enquanto você edita |
 | 3. Conferir a fonte | **Abrir matéria** e **Ver título e trecho originais**: confirme que o resumo é fiel e não repete frases da fonte |
 | 4. Ajustar | Título, resumo, "por que importa", categoria, subtema e link |
+| 4b. Conferir o Yoast | Abaixo da prévia, a **Análise Yoast SEO** dá a nota de Legibilidade (frases longas, palavras de ligação, voz passiva). Mire no verde |
 | 5. Link do Google Notícias | Se aparecer o aviso amarelo, abra a matéria e cole o endereço final |
 | 6. Decidir | **Aprovar e publicar** (vai ao ar na hora) ou **Rejeitar** |
 
@@ -76,7 +77,9 @@ Se numa semana não houver nada bom, rejeite tudo. **Três notícias boas valem 
 Além das sugestões do radar, dá para publicar uma notícia encontrada pela equipe: no painel, clique em **Cadastrar notícia**.
 
 1. Preencha título, resumo e "por que importa" **com palavras próprias**, a categoria, o continente (para aparecer no globo) e a fonte com o link da matéria.
-2. A prévia à direita mostra como a notícia fica no site.
+2. A prévia à direita mostra como a notícia fica no site, e abaixo dela a nota de Legibilidade do Yoast.
+
+> Por que só Legibilidade? As notícias não têm página própria, frase-chave nem descrição para o Google, então a parte de SEO do Yoast não se aplica a elas. O SEO do blog vem dos artigos.
 3. **Publicar notícia** coloca no ar na hora (quem cadastra já é editora). Ela aparece na aba **Publicadas**, onde dá para corrigir ou tirar do ar.
 
 As regras são as mesmas do radar: limites de tamanho, link completo com `https://` e um link não pode ser cadastrado duas vezes.
