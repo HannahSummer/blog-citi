@@ -11,7 +11,7 @@ cta_link: ""
 cover: "/images/covers/lgpd-em-projetos-digitais.webp"
 cover_alt: "Ilustração abstrata de uma grade de pontos ao redor de um círculo escuro, em azul e verde"
 author: "Equipe CITi"
-featured: true
+featured: false
 draft: false
 palavras_chave: "LGPD em projetos digitais, proteção de dados, privacidade desde a concepção, adequação à LGPD"
 ---
