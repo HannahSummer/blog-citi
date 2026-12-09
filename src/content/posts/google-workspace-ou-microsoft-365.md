@@ -11,7 +11,7 @@ cta_link: ""
 cover: "/images/covers/google-workspace-ou-microsoft-365.webp"
 cover_alt: "Ilustração abstrata de fileiras de pontos luminosos, em azul e verde"
 author: "Equipe CITi"
-featured: true
+featured: false
 draft: false
 palavras_chave: "Google Workspace ou Microsoft 365, e-mail corporativo, ferramentas de produtividade, Microsoft 365 para empresas"
 ---
