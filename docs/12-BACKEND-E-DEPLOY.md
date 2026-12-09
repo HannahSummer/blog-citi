@@ -101,7 +101,7 @@ Com `SWAGGER_HABILITADO=true`, a API publica a documentação interativa em `/ap
 | API (Coolify) | `RADAR_TOKEN` | Senha do radar (32+ caracteres aleatórios) |
 | API (Coolify) | `SWAGGER_HABILITADO` | `false` (padrão). `true` publica a documentação em `/api/docs` |
 | API (Coolify) | `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH` | Opcionais. Liberam a publicação de artigos pelo painel ([Artigos pelo painel](#artigos-pelo-painel)) |
-| API (Coolify) | `SITE_URL` | Endereço do site; só ele pode chamar a API pelo navegador. Vários? Separe por vírgula |
+| API (Coolify) | `SITE_URL` | Endereço do site; só ele pode chamar a API pelo navegador. Vários? Separe por vírgula. O domínio oficial `https://blog.citi.org.br` é aceito sempre, mesmo fora da lista (`api/src/config.ts`) |
 | GitHub Secrets | `ANTHROPIC_API_KEY`, `API_URL`, `RADAR_TOKEN` | Radar semanal |
 
 Para gerar `JWT_SECRET` e `RADAR_TOKEN`:
