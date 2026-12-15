@@ -1,6 +1,8 @@
 # 12 — Backend e deploy (API, banco e Coolify)
 
-Este guia é para quem cuida da parte técnica do blog: a API, o banco de dados e a publicação no Coolify.
+Este guia é para quem cuida da parte técnica do blog: a API, o banco de dados e a publicação.
+
+**Como está em produção (dez/2026):** o **site** é publicado pela **Vercel** e a **API e o banco** rodam no **Coolify**, os dois a partir da branch `main`. O site também pode rodar no Coolify (instruções abaixo), mas essa cópia não é usada.
 Para a rotina de quem só escreve e revisa conteúdo, veja [13 — Rotina e repasse](13-ROTINA-E-REPASSE.md).
 
 ## Como as peças se ligam
@@ -71,6 +73,7 @@ api/
 | `GET /api/saude` | Coolify (healthcheck) | aberta |
 | `POST /api/diagnosticos` | formulário do diagnóstico | 5 envios/minuto por IP |
 | `POST /api/newsletter` | bloco de newsletter | 5 envios/minuto por IP |
+| `POST /api/newsletter/cancelar` | página de cancelamento (link do e-mail) | 10 por minuto por IP |
 | `GET /api/noticias` | páginas de notícias e globo | aberta (só aprovadas, só colunas públicas) |
 | `POST /api/auth/entrar`, `GET /api/auth/eu` | login do painel | 5 tentativas/minuto por IP |
 | `GET /api/admin/noticias`, `PATCH /api/admin/noticias/:id` | painel de notícias | token de editora |
@@ -79,6 +82,7 @@ api/
 | `GET /api/admin/artigos/configuracao`, `POST /api/admin/artigos` | publicar artigo pelo painel (commit no GitHub) | token de editora |
 | `POST /api/metricas/visita` | o site avisa cada página aberta (anônimo) | 60 por minuto por IP |
 | `GET /api/admin/metricas?dias=30` | painel de métricas | token de editora |
+| `GET /api/admin/newsletter/envio`, `POST /api/admin/newsletter/teste`, `POST /api/admin/newsletter/envio` | painel da newsletter: situação, e-mail de teste e disparo ([15 — Newsletter](15-NEWSLETTER.md)) | token de editora |
 | `POST /api/radar/noticias` | radar semanal | `RADAR_TOKEN` |
 
 Ninguém de fora lê leads: só as editoras logadas, pelo painel.
@@ -101,6 +105,7 @@ Com `SWAGGER_HABILITADO=true`, a API publica a documentação interativa em `/ap
 | API (Coolify) | `RADAR_TOKEN` | Senha do radar (32+ caracteres aleatórios) |
 | API (Coolify) | `SWAGGER_HABILITADO` | `false` (padrão). `true` publica a documentação em `/api/docs` |
 | API (Coolify) | `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH` | Opcionais. Liberam a publicação de artigos pelo painel ([Artigos pelo painel](#artigos-pelo-painel)) |
+| API (Coolify) | `SMTP_HOST`, `SMTP_PORTA`, `SMTP_USUARIO`, `SMTP_SENHA`, `NEWSLETTER_REMETENTE` (e opcionais `NEWSLETTER_RESPONDER_PARA`, `NEWSLETTER_SITE_URL`, `NEWSLETTER_INTERVALO_MS`) | Opcionais. Liberam o envio da newsletter pelo painel ([15 — Newsletter](15-NEWSLETTER.md)) |
 | API (Coolify) | `SITE_URL` | Endereço do site; só ele pode chamar a API pelo navegador. Vários? Separe por vírgula. O domínio oficial `https://blog.citi.org.br` é aceito sempre, mesmo fora da lista (`api/src/config.ts`) |
 | GitHub Secrets | `ANTHROPIC_API_KEY`, `API_URL`, `RADAR_TOKEN` | Radar semanal |
 
@@ -164,7 +169,7 @@ Os nomes dos campos podem variar um pouco entre versões do Coolify.
    - `SITE_URL`: o domínio do site, sem a porta (`https://blog.citi.org.br`).
    - `API_URL`: o domínio da API, sem a porta (`https://api.blog.citi.org.br`).
    - `SERVICE_PASSWORD_POSTGRES`, `SERVICE_PASSWORD_64_JWT` e `SERVICE_PASSWORD_64_RADAR` aparecem sozinhas, já preenchidas. Não mexa nelas.
-   - Opcionais: `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH` ([Artigos pelo painel](#artigos-pelo-painel)) e `SWAGGER_HABILITADO`.
+   - Opcionais: `GITHUB_TOKEN`, `GITHUB_REPO`, `GITHUB_BRANCH` ([Artigos pelo painel](#artigos-pelo-painel)), as variáveis de SMTP da newsletter ([15 — Newsletter](15-NEWSLETTER.md)) e `SWAGGER_HABILITADO`.
 5. **Deploy.** Se faltar `SITE_URL` ou `API_URL`, o deploy para logo no começo e diz qual falta.
 6. Abra `https://<domínio da API>/api/saude`. Deve responder `{"ok":true}`.
 7. Copie o valor de `SERVICE_PASSWORD_64_RADAR` para o Secret `RADAR_TOKEN` do GitHub ([03 — Radar](03-RADAR-AUTOMATICO.md)).
@@ -210,16 +215,16 @@ São três recursos no mesmo projeto: **Postgres**, **API** e **Site**. Faça ne
 
 Enquanto o site estiver num endereço temporário do Coolify (`*.sslip.io`), o nginx avisa o Google para não indexar. No domínio definitivo, a indexação é normal.
 
-### Site na Vercel (opcional)
+### Site na Vercel (é o site em produção)
 
-O site também pode ser publicado na Vercel, que dá HTTPS de graça (`*.vercel.app`). A API e o banco continuam no Coolify. A configuração está em `vercel.json` (rotas do React Router e cache) e `.vercelignore`, que tira a pasta `api/` do envio: sem ele, a Vercel tenta transformar a API em funções dela e o deploy falha.
+O site em produção é publicado pela Vercel, que dá HTTPS de graça. A API e o banco continuam no Coolify. A configuração está em `vercel.json` (rotas do React Router e cache) e `.vercelignore`, que tira a pasta `api/` do envio: sem ele, a Vercel tenta transformar a API em funções dela e o deploy falha.
 
-1. Na Vercel: **Add New → Project**, importe o repositório e escolha a branch que o Coolify publica.
+1. Na Vercel: **Add New → Project**, importe o repositório e use a branch `main` como **Production Branch** (Settings → Environments → Production → Branch Tracking).
 2. **Environment Variables:** `VITE_API_URL` = domínio da API **com `https://`**. Um site em HTTPS não consegue chamar uma API em `http://` (o navegador bloqueia), e o diagnóstico, a newsletter, as notícias e o painel param de funcionar.
 3. **Deploy.**
 4. No Coolify, na API, acrescente o endereço da Vercel em `SITE_URL`, separado por vírgula (por exemplo `https://blog.citi.org.br,https://blog-citi.vercel.app`), e faça redeploy da API.
 
-Cada push na branch, inclusive os artigos publicados pelo painel, atualiza a Vercel e o Coolify. No endereço `*.vercel.app`, o site avisa o Google para não indexar.
+Cada push na `main`, inclusive os artigos publicados pelo painel, atualiza a Vercel (site) e o Coolify (API). No endereço `*.vercel.app`, o site avisa o Google para não indexar.
 
 ### 4. Deploy automático
 
@@ -260,7 +265,7 @@ Para ligar, cadastre na API do Coolify:
    - **Repository access:** só o repositório do blog.
    - **Permissions → Contents:** Read and write. Nenhuma outra permissão.
    - Validade: até 1 ano. Anote quando vence (a tabela de acessos do [guia 13](13-ROTINA-E-REPASSE.md) tem espaço para isso).
-2. No Coolify, na API: `GITHUB_TOKEN` (o token), `GITHUB_REPO` (`HannahSummer/blog-citi`, ou o repositório da organização se ele for transferido) e `GITHUB_BRANCH` (a branch que o Coolify publica: hoje `deploy-coolify`; depois do merge, `main`).
+2. No Coolify, na API: `GITHUB_TOKEN` (o token), `GITHUB_REPO` (`HannahSummer/blog-citi`, ou o repositório da organização se ele for transferido) e `GITHUB_BRANCH` (`main`, a branch que a Vercel e o Coolify publicam).
 3. Redeploy da API. O aviso amarelo some da página de artigos.
 
 O token só fica na API. Se ele vazar, revogue no GitHub e gere outro. Sem as variáveis, o resto do painel funciona normalmente.

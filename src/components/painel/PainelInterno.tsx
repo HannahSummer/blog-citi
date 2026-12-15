@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link, NavLink } from 'react-router-dom'
-import { AlertTriangle, ChartColumn, ExternalLink, Eye, EyeOff, LogOut, Newspaper, PenLine, Users } from 'lucide-react'
+import { AlertTriangle, ChartColumn, ExternalLink, Eye, EyeOff, LogOut, Mail, Newspaper, PenLine, Users } from 'lucide-react'
 import { apiConfigurada } from '../../lib/api'
 import { entrar, sair, sessaoAtual } from '../../services/painel'
 
 type Acesso = 'carregando' | 'sem-api' | 'login' | 'editor'
 
-// Moldura das páginas do painel interno (/blog/admin/*): menu lateral com as seções (Notícias, Contatos, Artigos, Métricas), título, login e saída.
+// Moldura das páginas do painel interno (/blog/admin/*): menu lateral com as seções (Notícias, Contatos, Artigos, Métricas, Newsletter), título, login e saída.
 // O painel não usa o cabeçalho e o rodapé do site (rotas fora do SiteLayout, em App.tsx).
 // O conteúdo só aparece para editoras logadas; a API confere o token em toda chamada.
 export function PainelInterno({ titulo, destaque, children }: { titulo: string; destaque: string; children: ReactNode }) {
@@ -37,6 +37,7 @@ export function PainelInterno({ titulo, destaque, children }: { titulo: string; 
           <NavLink to="/blog/admin/leads"><Users size={17} aria-hidden="true" /> Contatos</NavLink>
           <NavLink to="/blog/admin/artigos"><PenLine size={17} aria-hidden="true" /> Artigos</NavLink>
           <NavLink to="/blog/admin/metricas"><ChartColumn size={17} aria-hidden="true" /> Métricas</NavLink>
+          <NavLink to="/blog/admin/newsletter"><Mail size={17} aria-hidden="true" /> Newsletter</NavLink>
         </nav>}
         <div className="painel-rodape">
           <Link className="painel-site" to="/blog" target="_blank"><ExternalLink size={15} aria-hidden="true" /> Ver o site</Link>

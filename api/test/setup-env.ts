@@ -8,3 +8,7 @@ process.env.SWAGGER_HABILITADO = 'true'
 process.env.PORT = '0'
 // Limite de envios desligado nos testes; o arquivo limite.spec.ts liga de novo.
 process.env.LIMITE_ENVIOS = 'false'
+// Newsletter: sem pausa entre e-mails e sem SMTP real (o teste usa um transporte falso).
+process.env.NEWSLETTER_INTERVALO_MS = '0'
+process.env.NEWSLETTER_SITE_URL = 'https://blog.citi.org.br'
+delete process.env.SMTP_HOST

@@ -71,7 +71,7 @@ As inscrições ficam na tabela `newsletter_inscricoes`. Entram nela:
 - quem se inscreve no bloco de newsletter da Home e das notícias;
 - quem marca "Quero receber a newsletter" no formulário do diagnóstico (a API copia o e-mail sozinha).
 
-O mesmo e-mail não entra duas vezes. Quando a ferramenta de newsletter for escolhida, use **Newsletter (CSV)** na seção Contatos do painel e importe a planilha na ferramenta.
+O mesmo e-mail não entra duas vezes. Quem cancelou pelo link do e-mail fica inativo e volta a receber se se inscrever de novo. A newsletter é montada e enviada pelo próprio painel (seção **Newsletter**): veja [15 — Newsletter](15-NEWSLETTER.md). O **Newsletter (CSV)** da seção Contatos continua disponível, com os inscritos ativos.
 
 ## 5. Como alterar perguntas ou textos
 
@@ -111,4 +111,4 @@ Siga a política de privacidade do CITi e registre a data do pedido.
 - **Captcha:** se aparecer spam, adicionar Cloudflare Turnstile validado na API. Hoje há o campo-armadilha, o tempo mínimo de 3 segundos e o limite de 5 envios por minuto por pessoa.
 - **Textos:** validar com a Gerente os textos de resultado e de apoio em `src/config/diagnostico.ts`.
 - **Contato:** preencher `ctaContatoUrl` em `src/config/site.ts` (usado quando a API está desligada).
-- **Newsletter:** escolher a ferramenta e definir a rotina de exportação.
+- **Newsletter:** configurar o SMTP na API e autenticar o domínio ([15 — Newsletter](15-NEWSLETTER.md#configurar-em-produção-primeira-vez)) e definir a frequência de envio.

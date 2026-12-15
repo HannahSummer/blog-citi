@@ -1,4 +1,4 @@
-# Ambiente local completo: site (5173), API (3000) e Postgres (5433 no seu computador).
+# Ambiente local completo: site (5173), API (3000), Postgres (5433 no seu computador) e Mailpit (8025).
 #   docker compose up -d --build
 # Na primeira vez, cadastre uma editora para o painel (ver docs/12-BACKEND-E-DEPLOY.md).
 services:
@@ -38,9 +38,24 @@ services:
       - LIMITE_ENVIOS=false
       - CHOKIDAR_USEPOLLING=true
       - TSC_WATCHFILE=DynamicPriorityPolling
+      # Newsletter: no ambiente local os e-mails vão para o Mailpit (http://localhost:8025) e não saem para a internet.
+      - SMTP_HOST=mailpit
+      - SMTP_PORTA=1025
+      - NEWSLETTER_REMETENTE=Blog CITi <newsletter@citi.org.br>
+      - NEWSLETTER_SITE_URL=http://localhost:5173
     depends_on:
       postgres:
         condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  # Caixa de entrada falsa para testar a newsletter: abra http://localhost:8025 para ver os e-mails enviados.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+      # SMTP, para quem roda a API fora do docker (SMTP_HOST=localhost, SMTP_PORTA=1025).
+      - "1025:1025"
 
   postgres:
     image: postgres:17-alpine

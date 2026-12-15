@@ -60,8 +60,8 @@ export class DiagnosticosService {
           utm_content: curto(utm.utm_content),
         },
       })
-      // Quem marcou "quero receber a newsletter" entra na lista (e-mail repetido é ignorado).
-      if (campos.newsletter_optin) await tx.newsletterInscricao.createMany({ data: [{ email, origem: 'diagnostico', consentimento_versao: versao }], skipDuplicates: true })
+      // Quem marcou "quero receber a newsletter" entra na lista (e-mail repetido não duplica; quem tinha cancelado volta a receber).
+      if (campos.newsletter_optin) await tx.newsletterInscricao.upsert({ where: { email }, create: { email, origem: 'diagnostico', consentimento_versao: versao }, update: { ativo: true, cancelado_em: null, consentimento_versao: versao } })
     })
   }
 }

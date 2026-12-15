@@ -54,7 +54,8 @@ O painel interno tem:
 | **Notícias** (`/blog/admin/noticias`) | Revisar, editar, aprovar ou rejeitar as sugestões do radar; cadastrar notícia à mão |
 | **Contatos** (`/blog/admin/leads`) | Pessoas que fizeram o diagnóstico ou assinaram a newsletter; Kanban de acompanhamento; planilhas CSV; **Apagar contato** (LGPD) |
 | **Artigos** (`/blog/admin/artigos`) | Escrever e publicar um artigo sem abrir o código (vira um commit no GitHub) |
-| **Métricas** (`/blog/admin/metricas`) | Visitas, páginas mais lidas e de onde vieram os leitores, sem cookies |
+| **Métricas** (`/blog/admin/metricas`) | Visitas, páginas mais lidas, acessos de cada artigo e de onde vieram os leitores, sem cookies |
+| **Newsletter** (`/blog/admin/newsletter`) | Montar a edição a partir do modelo, ver a prévia, enviar um teste e disparar para os inscritos ([15 · Newsletter](docs/15-NEWSLETTER.md)) |
 
 Temas fixos do blog:
 
@@ -191,24 +192,21 @@ Detalhes dos testes em [14 · Testes](docs/14-TESTES.md).
 
 ## 🚢 Como uma mudança chega ao site
 
-Hoje há **duas branches de produção**:
+Há **uma branch só**: a `main`. Dois serviços publicam a partir dela:
 
-| Branch | Quem publica | O que tem |
-| --- | --- | --- |
-| `deploy-coolify` | Coolify (site e API) | o projeto completo |
-| `deploy-vercel` | Vercel (só o site) | o mesmo da `deploy-coolify` **mais** `vercel.json`, `.vercelignore` e a seção da Vercel no guia de deploy |
-
-A `main` ficou para trás durante a preparação do lançamento. O plano é juntar tudo nela por Pull Request e passar a publicar a partir dela.
+| Quem publica | O quê |
+| --- | --- |
+| **Vercel** | o site (`blog.citi.org.br`) |
+| **Coolify** | a API e o banco (o site do Coolify não é usado) |
 
 Para subir uma mudança:
 
-1. Faça a mudança e rode `npm run check`.
-2. Faça o commit na `deploy-coolify` e envie (`git push`).
-3. Leve o mesmo commit para a `deploy-vercel` com `git cherry-pick <commit>` e envie. **Não** faça merge da `deploy-coolify` na `deploy-vercel`: isso apagaria os arquivos da Vercel.
-4. A Vercel publica sozinha em 1 a 2 minutos. No Coolify, se o Auto Deploy estiver desligado, clique em **Deploy** no recurso do site (e no da API, se ela mudou).
+1. Crie uma branch a partir da `main`, faça a mudança e rode `npm run check`.
+2. Envie a branch e abra um **Pull Request** para a `main`. A CI roda os testes no PR.
+3. Depois do merge, a Vercel publica o site em 1 a 2 minutos. No Coolify, se o Auto Deploy estiver desligado, clique em **Deploy** na API (só precisa quando a API mudou).
 
 Cuidados:
-- Artigos publicados **pelo painel** vão para a branch do `GITHUB_BRANCH` da API (hoje `deploy-coolify`). Para aparecerem na Vercel, leve o commit para a `deploy-vercel`.
+- Artigos publicados **pelo painel** vão direto para a `main` (variável `GITHUB_BRANCH` da API) e entram no ar sozinhos.
 - Se o site parecer desatualizado depois do deploy, é cache do navegador: **Ctrl+Shift+R** ou janela anônima.
 - Mudou uma variável `VITE_*` (como `VITE_API_URL`)? Faça **Redeploy**: ela é gravada no site durante o build.
 
@@ -259,7 +257,7 @@ blog-citi/
 ├── Dockerfile                  # site em produção (Coolify)
 ├── docker-compose.yml          # ambiente local completo
 ├── docker-compose.coolify.yml  # produção no Coolify (site, API e banco)
-└── vercel.json · .vercelignore # só na branch deploy-vercel
+└── vercel.json · .vercelignore # site na Vercel (rotas e cache; a pasta api/ fica de fora)
 ```
 
 Algumas regras moram em `src/` e também são usadas pela API: `src/config/diagnostico.ts`, `src/lib/diagnostico-schema.ts`, `src/config/noticias.ts` e `src/data/`. Ao mudá-las, valide e publique **o site e a API**. Detalhes em [12 · Backend e deploy](docs/12-BACKEND-E-DEPLOY.md#regras-compartilhadas).
@@ -292,12 +290,12 @@ Algumas regras moram em `src/` e também são usadas pela API: `src/config/diagn
 ## 📌 Pendências
 
 - [ ] Domínio definitivo (`blog.citi.org.br`) com HTTPS no site do Coolify
-- [ ] Juntar `deploy-coolify` na `main` por Pull Request e publicar a partir dela
+- [x] Juntar `deploy-coolify` e `deploy-vercel` na `main` e publicar a partir dela (dez/2026)
 - [ ] Política de privacidade (link no formulário do diagnóstico)
 - [ ] Secrets do radar no GitHub (`ANTHROPIC_API_KEY`, `API_URL`, `RADAR_TOKEN`) e primeira execução pela aba Actions
 - [ ] `GITHUB_TOKEN` na API do Coolify para publicar artigos pelo painel (anotar a data de vencimento)
 - [ ] Preencher a tabela de acessos em [13 · Rotina e repasse](docs/13-ROTINA-E-REPASSE.md)
-- [ ] Escolher a ferramenta de newsletter e a frequência de envio
+- [ ] Newsletter: escolher o provedor SMTP, autenticar o domínio (SPF/DKIM), cadastrar as variáveis na API e definir a frequência ([15 · Newsletter](docs/15-NEWSLETTER.md))
 - [ ] Aviso ao Comercial a cada lead novo (hoje os leads ficam no painel)
 
 ---

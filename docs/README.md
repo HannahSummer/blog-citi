@@ -9,6 +9,7 @@ Guias para quem escreve, revisa, cuida dos contatos e mantém o blog. Para rodar
 | Assumir o blog | [13 — Rotina e repasse](13-ROTINA-E-REPASSE.md) |
 | Aprovar notícias | [02 — Notícias](02-NOTICIAS.md) |
 | Cuidar dos contatos | [05 — Diagnóstico e leads](05-DIAGNOSTICO-E-LEADS.md) |
+| Montar e enviar a newsletter | [15 — Newsletter](15-NEWSLETTER.md) |
 | Escrever artigos | [11 — Como criar artigo](11-COMO-CRIAR-ARTIGO.md) e [01 — Guia de conteúdo](01-GUIA-DE-CONTEUDO.md) |
 | Mexer no código ou no deploy | [12 — Backend e deploy](12-BACKEND-E-DEPLOY.md) e [14 — Testes](14-TESTES.md) |
 
@@ -26,6 +27,7 @@ Guias para quem escreve, revisa, cuida dos contatos e mantém o blog. Para rodar
 | [12 — Backend e deploy](12-BACKEND-E-DEPLOY.md) | Dev | API (NestJS), banco (Postgres), variáveis, Coolify, Vercel, editoras, migrações e backups |
 | [13 — Rotina e repasse](13-ROTINA-E-REPASSE.md) | Todo mundo que assume o blog | Rotina semanal, acessos, entrada e saída de pessoas, onde está cada coisa |
 | [14 — Testes](14-TESTES.md) | Quem mexe no código | O que cada teste cobre e quando rodar |
+| [15 — Newsletter](15-NEWSLETTER.md) | Conteúdo + dev | Montar, testar e enviar a newsletter pelo painel; cancelamento (LGPD); configurar o SMTP |
 | [BACKLOG](BACKLOG.md) | Produto | Ideias e melhorias para as próximas fases |
 | [CONTEXTO](CONTEXTO.md) | Quem chega no projeto | Contexto do CITi e do blog |
 

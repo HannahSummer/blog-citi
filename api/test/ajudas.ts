@@ -1,4 +1,4 @@
-import { Test } from '@nestjs/testing'
+import { Test, type TestingModuleBuilder } from '@nestjs/testing'
 import type { NestExpressApplication } from '@nestjs/platform-express'
 import { PrismaClient } from '@prisma/client'
 import { AppModule } from '../src/app.module'
@@ -9,8 +9,10 @@ export const prisma = new PrismaClient()
 
 // Sobe o app igual ao de produção (mesma configuração do main.ts). O limite de envios fica
 // desligado por LIMITE_ENVIOS=false (ver setup-env.ts); o arquivo limite.spec.ts liga de novo.
-export async function criarApp(): Promise<NestExpressApplication> {
-  const modulo = await Test.createTestingModule({ imports: [AppModule] }).compile()
+// `ajustar` troca peças do app no teste (ex.: o envio de e-mail por um transporte falso).
+export async function criarApp(ajustar?: (construtor: TestingModuleBuilder) => TestingModuleBuilder): Promise<NestExpressApplication> {
+  const construtor = Test.createTestingModule({ imports: [AppModule] })
+  const modulo = await (ajustar ? ajustar(construtor) : construtor).compile()
   const app = modulo.createNestApplication<NestExpressApplication>()
   configurarApp(app)
   await app.init()
@@ -19,7 +21,7 @@ export async function criarApp(): Promise<NestExpressApplication> {
 
 // Esvazia as tabelas entre os testes.
 export async function limparBanco() {
-  await prisma.$executeRawUnsafe('TRUNCATE diagnosticos, newsletter_inscricoes, noticias, editoras, visitas RESTART IDENTITY CASCADE')
+  await prisma.$executeRawUnsafe('TRUNCATE diagnosticos, newsletter_inscricoes, newsletter_edicoes, noticias, editoras, visitas RESTART IDENTITY CASCADE')
 }
 
 export async function criarEditora(email = 'editora@citi.org.br', senha = 'senha-de-teste-123456', ativo = true) {

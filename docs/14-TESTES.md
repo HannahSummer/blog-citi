@@ -6,7 +6,7 @@ Este guia explica o que é testado, como rodar cada parte e o que fazer quando u
 
 | Camada | O que cobre | Onde fica | Comando | Precisa de |
 | --- | --- | --- | --- | --- |
-| **Regras do site** | Pontuação e níveis do diagnóstico, validação do formulário, datas, envio em modo demonstração, conteúdo em Markdown (categorias, subtemas, capas e fotos que existem) | `src/**/*.test.ts` | `npm run test` | nada |
+| **Regras do site** | Pontuação e níveis do diagnóstico, validação do formulário, datas, modelo do e-mail da newsletter, envio em modo demonstração, conteúdo em Markdown (categorias, subtemas, capas e fotos que existem) | `src/**/*.test.ts` | `npm run test` | nada |
 | **API** | Rotas, validações, consentimento, login, token do radar, limite de envios, painel de notícias (inclusive cadastro manual), contatos, artigos e métricas | `api/test/*.spec.ts` | `npm run api:test` | Postgres de teste (ver abaixo) |
 | **Navegador** | Páginas abrem sem erro, quiz e formulário do diagnóstico, newsletter, busca, painel (login, abas, sair) | `e2e/*.spec.ts` | `npm run test:e2e` | site e API no ar (`docker compose up -d`) |
 
@@ -41,7 +41,7 @@ Para apontar para outro banco, defina `DATABASE_URL` antes de rodar. Nunca apont
 | Arquivo | Cobre |
 | --- | --- |
 | `diagnosticos.spec.ts` | Envio do diagnóstico: cálculo da pontuação feito pela API, consentimento, respostas, telefone, e-mail, limites de tamanho, newsletter automática |
-| `newsletter.spec.ts` | Inscrição, e-mail em minúsculas, repetição sem duplicar, validações |
+| `newsletter.spec.ts` | Inscrição, e-mail em minúsculas, repetição sem duplicar, validações, cancelamento pelo link do e-mail e reinscrição, e-mail de teste e disparo para a lista (com um transporte de e-mail falso, sem SMTP) |
 | `auth.spec.ts` | Login, mensagem genérica de erro, conta desativada, token adulterado, acesso derrubado na hora ao desativar |
 | `noticias.spec.ts` | Site público só vê aprovadas e sem campos internos; painel: aprovar, tirar do ar, editar, validar campos, link repetido, 404 e id inválido |
 | `radar.spec.ts` | Token do radar, limite de 50 itens, item inválido não derruba os outros, links repetidos, data da semana |
@@ -63,6 +63,7 @@ Os testes do site (Vitest) ficam ao lado do código que testam, com o sufixo `.t
 - **`config/diagnostico.test.ts`:** pontuação, faixas de nível (incluindo os limites exatos, como 3, 4, 6, 7, 9, 10) e opções de "como conheceu".
 - **`lib/diagnostico-schema.test.ts`:** regras do formulário. Elas são as mesmas usadas pela API.
 - **`lib/datas.test.ts`:** datas completas, só mês e ano.
+- **`lib/newsletter-email.test.ts`:** modelo do e-mail da newsletter: artigos, notícias, convite, link de cancelar, utm nos links do blog, conteúdo escapado e validação da edição.
 - **`services/leads.test.ts`:** envio em modo demonstração (sem API) e o contrato com a API (versão do consentimento e cálculo do resultado).
 - **`data/conteudo.test.ts`:** confere o conteúdo em Markdown: categorias e subtemas válidos, títulos e descrições para SEO, capas e fotos que de fato existem em `public/`, notícias com continente válido e slugs únicos.
 

@@ -45,14 +45,36 @@ model Diagnostico {
 
 /// Lista da newsletter. E-mail sempre gravado em minúsculas.
 model NewsletterInscricao {
-  id                   String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  created_at           DateTime @default(now()) @db.Timestamptz(6)
-  email                String   @unique
+  id                   String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at           DateTime  @default(now()) @db.Timestamptz(6)
+  email                String    @unique
   origem               String?
   consentimento_versao String
-  ativo                Boolean  @default(true)
+  ativo                Boolean   @default(true)
+  /// Código do link "Cancelar inscrição" de cada e-mail.
+  token_cancelamento   String    @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  cancelado_em         DateTime? @db.Timestamptz(6)
 
   @@map("newsletter_inscricoes")
+}
+
+/// Edição da newsletter disparada para a lista pelo painel. Os e-mails de teste não entram aqui.
+model NewsletterEdicao {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  criado_em    DateTime  @default(now()) @db.Timestamptz(6)
+  assunto      String
+  /// A edição como foi enviada (EdicaoNewsletter de src/lib/newsletter-email.ts).
+  conteudo     Json
+  /// enviando | concluida | interrompida
+  status       String    @default("enviando")
+  total        Int       @default(0)
+  enviados     Int       @default(0)
+  falhas       Int       @default(0)
+  enviada_por  String
+  concluida_em DateTime? @db.Timestamptz(6)
+
+  @@index([criado_em(sort: Desc)])
+  @@map("newsletter_edicoes")
 }
 
 /// Quem pode entrar no painel /blog/admin/noticias. Cadastro pelo comando `editora:criar`.
