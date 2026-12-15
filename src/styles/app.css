@@ -862,6 +862,16 @@ body:has(.painel) { padding-bottom: 0; }
 .metricas-lista-linha { display: flex; justify-content: space-between; gap: 12px; color: var(--ink); font-size: 13px; }
 .metricas-lista-linha span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .metricas-lista-barra { display: block; height: 6px; margin-top: 5px; border-radius: 0 4px 4px 0; background: var(--lime); opacity: .7; }
+.metricas-artigos { gap: 10px; margin-top: 14px; margin-bottom: 0; }
+.metricas-artigos-rolagem { max-height: 560px; overflow: auto; }
+.metricas-artigos table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.metricas-artigos th { position: sticky; top: 0; padding: 8px; border-bottom: 1px solid var(--line-strong); color: var(--muted); background: var(--surface); font-weight: 600; text-align: left; }
+.metricas-artigos td { padding: 10px 8px; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: top; }
+.metricas-artigos td:nth-child(2) { color: var(--muted); white-space: nowrap; }
+.metricas-artigos .numero { text-align: right; white-space: nowrap; }
+.metricas-artigos td a { color: var(--ink); }
+.metricas-artigos td a:hover { color: var(--lime); }
+.metricas-artigos .metricas-lista-barra { max-width: 100%; }
 .metricas-privacidade { display: flex; align-items: flex-start; gap: 8px; margin-top: 22px; color: var(--muted); font-size: 13px; }
 .metricas-privacidade svg { flex: none; margin-top: 2px; color: var(--lime); }
 @media (max-width: 900px) { .metricas-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } .metricas-listas { grid-template-columns: 1fr; } }

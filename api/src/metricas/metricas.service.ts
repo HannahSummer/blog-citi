@@ -65,7 +65,7 @@ export class MetricasService {
     const desde = new Date(Date.now() - dias * 86_400_000)
     const noPeriodo = { criado_em: { gte: desde } }
     const entradas = { ...noPeriodo, entrada: true }
-    const [visualizacoes, visitas, porDiaBruto, paginas, origens, campanhas, dispositivos] = await Promise.all([
+    const [visualizacoes, visitas, porDiaBruto, paginas, origens, campanhas, dispositivos, artigos] = await Promise.all([
       this.prisma.visita.count({ where: noPeriodo }),
       this.prisma.visita.count({ where: entradas }),
       // Dia no fuso de Recife, para o gráfico bater com o calendário de quem lê.
@@ -78,6 +78,13 @@ export class MetricasService {
       this.prisma.visita.groupBy({ by: ['origem'], where: { ...entradas, origem: { not: null } }, _count: { _all: true }, orderBy: { _count: { origem: 'desc' } }, take: 10 }),
       this.prisma.visita.groupBy({ by: ['utm_source', 'utm_medium', 'utm_campaign'], where: { ...entradas, utm_source: { not: null } }, _count: { _all: true }, orderBy: { _count: { utm_source: 'desc' } }, take: 10 }),
       this.prisma.visita.groupBy({ by: ['dispositivo'], where: entradas, _count: { _all: true }, orderBy: { _count: { dispositivo: 'desc' } } }),
+      // Acessos de cada artigo (/blog/artigos/:slug), sem limite: o painel cruza com a lista de artigos publicados.
+      this.prisma.$queryRaw<Array<{ slug: string; visualizacoes: number; visitantes: number }>>`
+        select split_part(rtrim(caminho, '/'), '/', 4) as slug,
+               count(*)::int as visualizacoes,
+               count(distinct visitante)::int as visitantes
+        from visitas where criado_em >= ${desde} and caminho like '/blog/artigos/_%'
+        group by 1 order by 2 desc`,
     ])
 
     // Preenche os dias sem visita com zero, para o gráfico não pular datas.
@@ -100,6 +107,8 @@ export class MetricasService {
       origens: origens.map((linha) => ({ origem: linha.origem as string, total: linha._count._all })),
       campanhas: campanhas.map((linha) => ({ source: linha.utm_source, medium: linha.utm_medium, campaign: linha.utm_campaign, total: linha._count._all })),
       dispositivos: dispositivos.map((linha) => ({ dispositivo: linha.dispositivo, total: linha._count._all })),
+      // Visitantes do artigo: códigos diários distintos (a mesma pessoa em dois dias conta duas vezes, como no total).
+      artigos: artigos.filter((linha) => linha.slug),
     }
   }
 }

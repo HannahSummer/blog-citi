@@ -72,6 +72,19 @@ describe('métricas de acesso', () => {
     expect(r.body.dispositivos.map((d: { dispositivo: string }) => d.dispositivo).sort()).toEqual(['celular', 'computador'])
   })
 
+  it('o resumo traz os acessos de cada artigo, sem contar a listagem de artigos', async () => {
+    await visitar({ caminho: '/blog/artigos/lgpd', entrada: true })
+    await visitar({ caminho: '/blog/artigos/lgpd/' })
+    await visitar({ caminho: '/blog/artigos/lgpd' }, CELULAR, '198.51.100.20')
+    await visitar({ caminho: '/blog/artigos/mvp' })
+    await visitar({ caminho: '/blog/artigos' })
+    const r = await request(app.getHttpServer()).get('/api/admin/metricas?dias=7').set('Authorization', `Bearer ${token}`)
+    expect(r.body.artigos).toEqual([
+      { slug: 'lgpd', visualizacoes: 3, visitantes: 2 },
+      { slug: 'mvp', visualizacoes: 1, visitantes: 1 },
+    ])
+  })
+
   it('período fora da lista vira 30 dias', async () => {
     const r = await request(app.getHttpServer()).get('/api/admin/metricas?dias=999').set('Authorization', `Bearer ${token}`)
     expect(r.body.dias).toBe(30)

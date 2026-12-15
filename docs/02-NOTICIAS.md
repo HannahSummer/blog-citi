@@ -79,6 +79,8 @@ Além das sugestões do radar, dá para publicar uma notícia encontrada pela eq
 1. Preencha título, resumo e "por que importa" **com palavras próprias**, a categoria, o continente (para aparecer no globo) e a fonte com o link da matéria.
 2. A prévia à direita mostra como a notícia fica no site, e abaixo dela a nota de Legibilidade do Yoast.
 
+Várias notícias de uma vez: escreva-as em `radar/sugestoes/semana-AAAA-MM-DD.json` (mesmos campos do painel) e rode `npm run radar:enviar -- radar/sugestoes/semana-AAAA-MM-DD.json`. Precisa de `API_URL` e `RADAR_TOKEN` no `.env` da raiz (o mesmo token da API no Coolify; o `.env` não vai para o git). Elas entram como **pendentes** e só vão ao ar depois de aprovadas no painel.
+
 > Por que só Legibilidade? As notícias não têm página própria, frase-chave nem descrição para o Google, então a parte de SEO do Yoast não se aplica a elas. O SEO do blog vem dos artigos.
 3. **Publicar notícia** coloca no ar na hora (quem cadastra já é editora). Ela aparece na aba **Publicadas**, onde dá para corrigir ou tirar do ar.
 

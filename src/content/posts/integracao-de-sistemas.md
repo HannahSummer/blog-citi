@@ -11,7 +11,7 @@ cta_link: ""
 cover: "/images/covers/integracao-de-sistemas.webp"
 cover_alt: "Ilustração abstrata de faixas com hachuras diagonais, em degradê azul e verde"
 author: "Equipe CITi"
-featured: true
+featured: false
 draft: false
 palavras_chave: "integração de sistemas, integrar sistemas, API, ERP e CRM"
 ---

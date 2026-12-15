@@ -267,7 +267,7 @@ O token só fica na API. Se ele vazar, revogue no GitHub e gere outro. Sem as va
 
 ## Métricas de acesso
 
-O site avisa a API a cada página aberta e o painel `/blog/admin/metricas` mostra visitantes, visitas, páginas mais vistas, de onde as pessoas vieram (Instagram, LinkedIn, Google, acesso direto), campanhas e aparelhos, em 7, 30 ou 90 dias.
+O site avisa a API a cada página aberta e o painel `/blog/admin/metricas` mostra visitantes, visitas, páginas mais vistas, de onde as pessoas vieram (Instagram, LinkedIn, Google, acesso direto), campanhas, aparelhos e os acessos de cada artigo publicado (páginas vistas e visitantes, inclusive os artigos sem nenhum acesso), em 7, 30 ou 90 dias.
 
 A contagem é **anônima**:
 - não usa cookies nem guarda nada no navegador;

@@ -13,6 +13,7 @@
     "radar": "tsx scripts/radar/index.ts",
     "radar:promover": "tsx scripts/radar/promover.ts",
     "radar:semanal": "tsx scripts/radar/semanal.ts",
+    "radar:enviar": "tsx scripts/radar/enviar-arquivo.ts",
     "radar:tipos": "tsc -p scripts/radar/tsconfig.json",
     "preview": "vite preview",
     "capas": "tsx scripts/capas/gerar.ts",

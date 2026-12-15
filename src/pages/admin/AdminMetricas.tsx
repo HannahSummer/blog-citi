@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ShieldCheck } from 'lucide-react'
 import { PainelInterno } from '../../components/painel/PainelInterno'
 import { buscarMetricas, type ResumoMetricas } from '../../services/metricas'
+import { posts } from '../../data/posts'
+import { formatarData } from '../../lib/datas'
 
 const PERIODOS = [7, 30, 90] as const
 const numero = (valor: number) => valor.toLocaleString('pt-BR')
@@ -56,6 +58,8 @@ function Metricas() {
             <ListaDeBarras titulo="Aparelhos" itens={resumo.dispositivos.map((item) => ({ rotulo: NOMES_APARELHO[item.dispositivo] ?? item.dispositivo, total: item.total }))} />
           </div>
         </>}
+
+      <AcessosPorArtigo artigos={resumo.artigos ?? []} dias={dias} />
 
       <p className="metricas-privacidade"><ShieldCheck size={16} aria-hidden="true" /> Contagem anônima: o blog não usa cookies, não guarda IP e não identifica quem visitou. Quem quer ser contatado aparece em Contatos, pelo diagnóstico ou pela newsletter.</p>
     </>}
@@ -126,6 +130,37 @@ function GraficoPorDia({ porDia }: { porDia: ResumoMetricas['porDia'] }) {
         <tbody>{[...porDia].reverse().map((dia) => <tr key={dia.dia}><td>{diaLongo(dia.dia)}</td><td>{numero(dia.visitantes)}</td><td>{numero(dia.visualizacoes)}</td></tr>)}</tbody>
       </table>
     </details>
+  </section>
+}
+
+// Todos os artigos publicados, com os acessos do período (zero quando ninguém abriu). Mais vistos primeiro.
+function AcessosPorArtigo({ artigos, dias }: { artigos: ResumoMetricas['artigos']; dias: number }) {
+  const acessos = new Map(artigos.map((item) => [item.slug, item]))
+  const linhas = posts
+    .map((post) => ({ post, visualizacoes: acessos.get(post.slug)?.visualizacoes ?? 0, visitantes: acessos.get(post.slug)?.visitantes ?? 0 }))
+    .sort((a, b) => b.visualizacoes - a.visualizacoes || b.post.date.localeCompare(a.post.date))
+  const maximo = Math.max(1, ...linhas.map((linha) => linha.visualizacoes))
+  const semAcesso = linhas.filter((linha) => linha.visualizacoes === 0).length
+
+  return <section className="admin-card metricas-artigos" aria-labelledby="titulo-artigos">
+    <div>
+      <h2 id="titulo-artigos" className="metricas-titulo">Acessos por artigo</h2>
+      <p className="admin-muted metricas-ajuda">Todos os {numero(linhas.length)} artigos publicados, com os acessos dos últimos {dias} dias{semAcesso ? `; ${numero(semAcesso)} sem nenhum acesso no período` : ''}.</p>
+    </div>
+    <div className="metricas-artigos-rolagem">
+      <table>
+        <thead><tr><th scope="col">Artigo</th><th scope="col">Publicado em</th><th scope="col" className="numero">Páginas vistas</th><th scope="col" className="numero">Visitantes</th></tr></thead>
+        <tbody>{linhas.map(({ post, visualizacoes, visitantes }) => <tr key={post.slug}>
+          <td>
+            <a href={`/blog/artigos/${post.slug}`} target="_blank" rel="noreferrer">{post.title}</a>
+            <span className="metricas-lista-barra" style={{ width: `${(visualizacoes / maximo) * 100}%` }} aria-hidden="true" />
+          </td>
+          <td>{post.date ? formatarData(post.date) : '–'}</td>
+          <td className="numero">{numero(visualizacoes)}</td>
+          <td className="numero">{numero(visitantes)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
   </section>
 }
 

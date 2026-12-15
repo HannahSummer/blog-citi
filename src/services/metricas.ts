@@ -21,6 +21,7 @@ export interface ResumoMetricas {
   origens: Array<{ origem: string; total: number }>
   campanhas: Array<{ source: string | null; medium: string | null; campaign: string | null; total: number }>
   dispositivos: Array<{ dispositivo: string; total: number }>
+  artigos: Array<{ slug: string; visualizacoes: number; visitantes: number }>
 }
 
 export const buscarMetricas = (dias: number) => chamarApi<ResumoMetricas>(`/admin/metricas?dias=${dias}`, { token: lerToken() })
