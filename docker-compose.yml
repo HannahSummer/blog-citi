@@ -38,11 +38,14 @@ services:
       - LIMITE_ENVIOS=false
       - CHOKIDAR_USEPOLLING=true
       - TSC_WATCHFILE=DynamicPriorityPolling
-      # Newsletter: no ambiente local os e-mails vão para o Mailpit (http://localhost:8025) e não saem para a internet.
-      - SMTP_HOST=mailpit
-      - SMTP_PORTA=1025
-      - NEWSLETTER_REMETENTE=Blog CITi <newsletter@citi.org.br>
-      - NEWSLETTER_SITE_URL=http://localhost:5173
+      # Newsletter: por padrão os e-mails vão para o Mailpit (http://localhost:8025) e não saem para a internet.
+      # Para testar com um SMTP de verdade, defina estas variáveis no .env da raiz (fora do git). Ver docs/15-NEWSLETTER.md.
+      - SMTP_HOST=${SMTP_HOST:-mailpit}
+      - SMTP_PORTA=${SMTP_PORTA:-1025}
+      - SMTP_USUARIO=${SMTP_USUARIO:-}
+      - SMTP_SENHA=${SMTP_SENHA:-}
+      - NEWSLETTER_REMETENTE=${NEWSLETTER_REMETENTE:-Blog CITi <newsletter@citi.org.br>}
+      - NEWSLETTER_SITE_URL=${NEWSLETTER_SITE_URL:-http://localhost:5173}
     depends_on:
       postgres:
         condition: service_healthy

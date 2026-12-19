@@ -59,6 +59,25 @@ O `docker compose up -d --build` sobe junto o **Mailpit**, uma caixa de entrada 
    - a aba **HTML Check**, que mostra a compatibilidade com Gmail, Outlook e Apple Mail. O modelo atual tem cerca de 90% de compatibilidade total, e o restante é só cantos arredondados.
 4. Para testar o cancelamento, clique em **Cancelar inscrição** no e-mail recebido. O link abre o site local, porque no docker `NEWSLETTER_SITE_URL` aponta para http://localhost:5173.
 
+### Teste chegando num e-mail de verdade
+
+Para ver o e-mail no Gmail ou no Outlook antes de ter o provedor do CITi, aponte o docker local para um SMTP real. Ponha estas linhas no `.env` da raiz, que não vai para o git:
+
+```bash
+SMTP_HOST=smtp.gmail.com
+SMTP_PORTA=587
+SMTP_USUARIO=sua.conta@gmail.com
+SMTP_SENHA=senha-de-app-de-16-letras
+NEWSLETTER_REMETENTE="Blog CITi <sua.conta@gmail.com>"
+NEWSLETTER_SITE_URL=https://blog.citi.org.br
+```
+
+- **Senha de app:** no Gmail, não é a senha normal. Ela é criada em myaccount.google.com/apppasswords e exige a verificação em duas etapas ligada.
+- **Remetente:** no Gmail, precisa ser a própria conta.
+- **Endereço do blog:** com `NEWSLETTER_SITE_URL` apontando para o blog no ar, o logo e os links funcionam no e-mail recebido.
+
+Depois rode `docker compose up -d api`. No painel local, use **Enviar teste** com o seu e-mail no campo **Enviar o teste para**. **Não** use **Enviar para N inscritos** nesse modo: a lista local tem e-mails de teste, e eles receberiam de verdade. Ao terminar, apague essas linhas do `.env` e rode `docker compose up -d api` de novo, para voltar ao Mailpit.
+
 Os testes automáticos estão em `api/test/newsletter.spec.ts` (inscrição, cancelamento, teste e disparo com falhas) e em `src/lib/newsletter-email.test.ts` (modelo do e-mail). Eles rodam no `npm run check` ([14 — Testes](14-TESTES.md)).
 
 ## Configurar em produção (primeira vez)
